@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM Workflow Automation Planning and Audit: free agent skill | CRM Skills</title>
+<meta name="description" content="Plans CRM workflow automations for a small team (follow-up tasks, stale deal alerts, lead routing, reminders and field updates) with a written trigger,...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/crm-skills/skill/crm-automation-rules/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CRM Skills">
+<meta property="og:title" content="CRM Workflow Automation Planning and Audit: free agent skill | CRM Skills">
+<meta property="og:description" content="Plans CRM workflow automations for a small team (follow-up tasks, stale deal alerts, lead routing, reminders and field updates) with a written trigger, conditions, actions, owner and stop rule for...">
+<meta property="og:url" content="https://asimcreative.github.io/crm-skills/skill/crm-automation-rules/">
+<meta property="og:image" content="https://asimcreative.github.io/crm-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CRM Skills: 17 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/crm-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3f6e'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/crm-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"CRM Workflow Automation Planning and Audit","name":"CRM Workflow Automation Planning and Audit","description":"Plans CRM workflow automations for a small team (follow-up tasks, stale deal alerts, lead routing, reminders and field updates) with a written trigger, conditions, actions, owner and stop rule for each, then tests for loops, re-enrolment, double emails and silent failures before anything goes live. Use when someone asks \"what should I automate in my CRM\", \"set up a CRM workflow\", \"automatic follow-up tasks\", \"our automations send double emails\", \"audit our workflows\", or wants to clean up automations nobody remembers building.","url":"https://asimcreative.github.io/crm-skills/skill/crm-automation-rules/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"crm automation rules, crm, sales-pipeline, sales-operations, revops, crm-data","isPartOf":{"@type":"CreativeWork","name":"CRM Skills","url":"https://asimcreative.github.io/crm-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/crm-skills/skill/crm-automation-rules/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CRM Skills","item":"https://asimcreative.github.io/crm-skills/"},{"@type":"ListItem","position":2,"name":"CRM Workflow Automation Planning and Audit","item":"https://asimcreative.github.io/crm-skills/skill/crm-automation-rules/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">CRM Skills</a> / CRM Workflow Automation Planning and Audit</nav>
+<h1>CRM Workflow Automation Planning and Audit</h1>
+<p>Plans CRM workflow automations for a small team (follow-up tasks, stale deal alerts, lead routing, reminders and field updates) with a written trigger, conditions, actions, owner and stop rule for each, then tests for loops, re-enrolment, double emails and silent failures before anything goes live. Use when someone asks &quot;what should I automate in my CRM&quot;, &quot;set up a CRM workflow&quot;, &quot;automatic follow-up tasks&quot;, &quot;our automations send double emails&quot;, &quot;audit our workflows&quot;, or wants to clean up automations nobody remembers building.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/crm-skills/blob/main/skills/crm-automation-rules/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 17 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>Automation saves a small team hours, until a workflow nobody remembers emails a customer twice or reassigns every deal at midnight. Good CRM automation is boring: few rules, each with a written purpose, each easy to switch off. This skill plans automations from the team's real repeat tasks, writes them as specs, and tests them before they touch live records.</p>
+<h2 id="pick-the-right-things-to-automate">Pick the right things to automate</h2>
+<p>Ask the user to list the tasks people do by hand every week. Good candidates share three traits: they happen often, the rule is clear, and a mistake is cheap to fix. Typical examples:</p>
+<ul><li>Create a follow-up task when a deal enters a stage, due in a set number of days.</li><li>Alert the owner when a deal has had no activity for the agreed limit.</li><li>Assign new leads by the team's routing rules.</li><li>Set a field from another (for example region from country).</li><li>Notify a manager when a deal above a set amount moves to negotiation.</li><li>Create an onboarding task list when a deal is won.</li></ul>
+<p>Poor candidates: anything that sends messages to buyers without a person seeing them first, anything that deletes records, and anything whose rule people still argue about.</p>
+<h2 id="write-a-spec-for-each-automation">Write a spec for each automation</h2>
+<p>Before building, write one block per automation:</p>
+<pre><code class="language-text">Name: Proposal follow-up task
+Purpose: no proposal goes more than 3 working days without a follow-up
+Trigger: deal stage changes to Proposal sent
+Conditions: deal pipeline = New business; amount is not empty
+Actions: create task &quot;Follow up on proposal&quot; for deal owner, due in 3 working days
+Does not: send any email; change any field
+Owner: sales lead
+Stop rule: turn off if tasks pile up unused for 2 weeks</code></pre>
+<p>The numbers in the example are the team's choice, not a standard. A spec forces the useful questions: what starts it, what stops it, and who to call when it misbehaves.</p>
+<h2 id="traps-to-check-every-time">Traps to check every time</h2>
+<ul><li><strong>Loops.</strong> Workflow A updates a field that triggers workflow B, which updates the field that triggers A. Map which fields each automation reads and writes, and look for cycles.</li><li><strong>Re-enrolment.</strong> Decide whether a record can trigger the automation more than once. A deal that moves back to a stage and forward again may create a second task or send a second email.</li><li><strong>Overlap.</strong> Two workflows that both act on new leads, built at different times by different people. List all active automations by trigger before adding one.</li><li><strong>Bulk changes.</strong> An import or a mass edit can fire a workflow on thousands of records at once. Pause the relevant automations before large updates, with the user's agreement.</li><li><strong>Silent failure.</strong> A workflow that depends on a field that is often blank quietly does nothing. Check enrolment counts after the first week.</li><li><strong>People who left.</strong> Automations that assign to or notify a specific person break when that person leaves. Use roles or queues where the CRM allows.</li><li><strong>Messages to buyers.</strong> Any automated email or text must respect opt-out and consent status. See the contact-consent-tracking skill.</li></ul>
+<h2 id="testing">Testing</h2>
+<ol><li>Build the automation in a test or inactive state if the CRM allows it.</li><li>Create a dummy record the team knows is a test, and run it through every branch.</li><li>Check the outcome on the record and in the automation's history log.</li><li>Switch it on for new records only, if the CRM gives that choice, rather than for all existing records.</li><li>Check after one day and after one week: how many records enrolled, how many actions ran, any errors.</li></ol>
+<h2 id="audit-of-existing-automations">Audit of existing automations</h2>
+<p>Export or list all active workflows. For each, record trigger, actions, owner, last edited date and how many records it touched recently. Mark ones with no owner, no clear purpose, or overlap with another. Propose to switch these off rather than delete them, so they can be restored, and switch off one at a time.</p>
+<h2 id="approval">Approval</h2>
+<p>Switching on, editing or turning off an automation changes how the shared CRM behaves for everyone, and may send messages or change many records. The agent writes specs and test plans. It does not create, enable, edit or disable any workflow until the user has approved that specific change.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/crm-skills --skill crm-automation-rules</code></pre><p>Or copy the <code>skills/crm-automation-rules</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#pick-the-right-things-to-automate">Pick the right things to automate</a></li><li><a href="#write-a-spec-for-each-automation">Write a spec for each automation</a></li><li><a href="#traps-to-check-every-time">Traps to check every time</a></li><li><a href="#testing">Testing</a></li><li><a href="#audit-of-existing-automations">Audit of existing automations</a></li><li><a href="#approval">Approval</a></li></ul></div>
+<div class="box"><h2>More CRM Skills</h2><ul><li><a href="../activity-logging-standards/">CRM Activity Logging and Sales Call Notes Standard</a></li><li><a href="../contact-consent-tracking/">CRM Consent, Opt-Out and Unsubscribe Tracking</a></li><li><a href="../contact-data-cleanup/">CRM Contact Data Cleanup: Emails, Phone Numbers, Names and Countries</a></li><li><a href="../crm-adoption-plan/">CRM Adoption and Rollout Plan for a Small Sales Team</a></li><li><a href="../crm-data-import/">CRM Data Import and Migration: CSV Mapping, Test Batch and Reconciliation</a></li><li><a href="../crm-field-design/">CRM Custom Field and Dropdown Design</a></li><li><a href="../crm-selection-checklist/">How to Choose a CRM for a Small Business: Needs, Trial and Cost Checklist</a></li><li><a href="../crm-user-access-setup/">CRM User Roles, Permissions and Offboarding Checklist</a></li><li><a href="../deal-hygiene-review/">Weekly Deal Hygiene Review: Find Stale Deals in Your Sales Pipeline</a></li><li><a href="../duplicate-record-merge/">Find and Merge Duplicate Contacts and Companies in a CRM</a></li><li><a href="../lead-assignment-rules/">Lead Assignment and Round Robin Routing Rules</a></li><li><a href="../lead-qualification-criteria/">Lead Qualification Criteria and Lead Status Definitions (MQL vs SQL)</a></li><li><a href="../lost-deal-analysis/">Closed-Lost Reasons and Lost Deal Analysis (Win-Loss Review)</a></li><li><a href="../pipeline-stage-design/">Sales Pipeline Stages: Design Deal Stages With Exit Criteria</a></li><li><a href="../sales-forecast-report/">Sales Forecast From CRM Pipeline: Weighted, Commit and Run Rate</a></li><li><a href="../weekly-sales-report/">Weekly Sales Report: Win Rate, Sales Cycle and Pipeline Velocity</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

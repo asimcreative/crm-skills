@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find and Merge Duplicate Contacts and Companies in a CRM: free agent skill | CRM Skills</title>
+<meta name="description" content="Finds duplicate contacts, companies and deals in a CRM export using normalised email, phone, domain and name keys, scores each match as sure, likely or...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/crm-skills/skill/duplicate-record-merge/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CRM Skills">
+<meta property="og:title" content="Find and Merge Duplicate Contacts and Companies in a CRM: free agent skill | CRM Skills">
+<meta property="og:description" content="Finds duplicate contacts, companies and deals in a CRM export using normalised email, phone, domain and name keys, scores each match as sure, likely or possible, spots false duplicates, picks the...">
+<meta property="og:url" content="https://asimcreative.github.io/crm-skills/skill/duplicate-record-merge/">
+<meta property="og:image" content="https://asimcreative.github.io/crm-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CRM Skills: 17 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/crm-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3f6e'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/crm-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Find and Merge Duplicate Contacts and Companies in a CRM","name":"Find and Merge Duplicate Contacts and Companies in a CRM","description":"Finds duplicate contacts, companies and deals in a CRM export using normalised email, phone, domain and name keys, scores each match as sure, likely or possible, spots false duplicates, picks the surviving record and field values by agreed rules, and prepares a merge list for the user to approve. Use when someone asks \"how do I find duplicates in my CRM\", \"merge duplicate contacts\", \"dedupe my contact list\", \"the same company is in the CRM three times\", or sees two reps working the same buyer.","url":"https://asimcreative.github.io/crm-skills/skill/duplicate-record-merge/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"duplicate record merge, crm, sales-pipeline, sales-operations, revops, crm-data","isPartOf":{"@type":"CreativeWork","name":"CRM Skills","url":"https://asimcreative.github.io/crm-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/crm-skills/skill/duplicate-record-merge/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CRM Skills","item":"https://asimcreative.github.io/crm-skills/"},{"@type":"ListItem","position":2,"name":"Find and Merge Duplicate Contacts and Companies in a CRM","item":"https://asimcreative.github.io/crm-skills/skill/duplicate-record-merge/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">CRM Skills</a> / Find and Merge Duplicate Contacts and Companies in a CRM</nav>
+<h1>Find and Merge Duplicate Contacts and Companies in a CRM</h1>
+<p>Finds duplicate contacts, companies and deals in a CRM export using normalised email, phone, domain and name keys, scores each match as sure, likely or possible, spots false duplicates, picks the surviving record and field values by agreed rules, and prepares a merge list for the user to approve. Use when someone asks &quot;how do I find duplicates in my CRM&quot;, &quot;merge duplicate contacts&quot;, &quot;dedupe my contact list&quot;, &quot;the same company is in the CRM three times&quot;, or sees two reps working the same buyer.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/crm-skills/blob/main/skills/duplicate-record-merge/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 17 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>Most CRMs merge two records in one click, and many cannot undo it. That makes the hard part of deduplication the decision, not the button. This skill finds likely duplicates, sorts them by confidence, picks the surviving record and its field values by rules the user agrees to, and produces a reviewed merge list. The agent never merges on its own.</p>
+<h2 id="ask-before-starting">Ask before starting</h2>
+<ul><li>Which objects: contacts, companies, deals, or all three. Do companies first, because contacts and deals hang off them.</li><li>Whether the CRM has a merge feature, what it keeps (activities, emails, deal links) and what it drops. Ask the user to check their CRM's help page; behaviour differs between products and plans.</li><li>Whether merges can be undone in their CRM. If not, the review step matters even more.</li><li>Who owns each record. Merging changes ownership, and reps care about that.</li><li>Whether any integration (billing, support desk, marketing tool) keeps its own copy keyed to a record ID. A merge can break that link.</li></ul>
+<h2 id="matching-keys">Matching keys</h2>
+<p>Build a normalised key for each record and compare keys, not raw values.</p>
+<div class="table"><table><thead><tr><th>Object</th><th>Strong key</th><th>Medium key</th><th>Weak key</th></tr></thead><tbody><tr><td>Contact</td><td>Same email, lower-cased and trimmed</td><td>Same phone in E.164 form</td><td>Same first and last name plus same company</td></tr><tr><td>Company</td><td>Same website domain (drop <code>www.</code>, protocol and path)</td><td>Same registered company number, where the user has it</td><td>Same name with legal suffixes and punctuation removed</td></tr><tr><td>Deal</td><td>Same company, same product, open at the same time</td><td>Same amount and close date</td><td>Similar deal name</td></tr></tbody></table></div>
+<p>Name keys: lower case, remove punctuation, drop words like Ltd, Inc, LLC, GmbH and &quot;the&quot; for matching only. For people, also try swapping first and last name, and allow common short forms only if the user wants that (it raises false matches).</p>
+<h2 id="confidence-tiers">Confidence tiers</h2>
+<ul><li><strong>Sure:</strong> a strong key matches. Safe to propose for merge after a spot check.</li><li><strong>Likely:</strong> a medium key matches, or two weak keys match together. Needs a human look at each pair.</li><li><strong>Possible:</strong> one weak key matches. List them, but expect many false matches. Two people called Ali Khan at the same large employer are often two people.</li></ul>
+<p>Never merge across a free mail domain on email domain alone. Many unrelated people share the same public mail provider.</p>
+<h2 id="watch-for-these-false-duplicates">Watch for these false duplicates</h2>
+<ul><li>A parent company and its branches or subsidiaries, which may need separate records with a parent link.</li><li>One person who changed jobs. The old record holds history with the old company. Often the right fix is to close the old contact and link a new one, not merge.</li><li>Shared inboxes and role addresses used by several people.</li><li>Family businesses where several contacts share a surname and a phone number.</li><li>Deals that look alike but are a renewal and an upsell.</li></ul>
+<h2 id="choosing-the-survivor">Choosing the survivor</h2>
+<p>Agree the rules with the user before building the list. A common, defensible set:</p>
+<ol><li>The surviving record is the one with the most activity history, or the oldest, so links and reports keep working.</li><li>For each field, keep the most recently updated non-blank value, unless a field has a trusted source (for example billing address from the billing system wins).</li><li>Never overwrite a filled value with a blank one.</li><li>Keep the owner of the surviving record, and list cases where the two owners differ so a manager can decide.</li><li>Note consent and unsubscribe status from both records. If either says the person opted out, the merged record must keep the opt-out.</li></ol>
+<h2 id="the-merge-list">The merge list</h2>
+<p>Produce a table the user can review and tick:</p>
+<pre><code class="language-text">group_id, confidence, object, survivor_id, duplicate_id, match_reason, owner_conflict, fields_changing, approve
+G001, sure, contact, 10422, 11873, same email, no, phone; job_title, 
+G002, likely, company, 552, 913, same domain, yes, address, </code></pre>
+<p>Leave the approve column blank. Only rows the user marks are acted on.</p>
+<h2 id="doing-the-merge">Doing the merge</h2>
+<p>Merging deletes or hides one record and moves its links. It is a change to live data. The agent prepares the list and the steps, then waits for explicit approval. Before the first merge: take a full export as a backup, merge five approved pairs, check that activities, deals and emails moved across, then do the rest in batches. Keep the approved list with dates as a record of what was merged.</p>
+<h2 id="stop-new-duplicates">Stop new duplicates</h2>
+<p>Most duplicates come from imports, web forms and reps creating records without searching first. Suggest turning on the CRM's duplicate warning if it has one, matching on email for form submissions, and running the &quot;sure&quot; check monthly.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/crm-skills --skill duplicate-record-merge</code></pre><p>Or copy the <code>skills/duplicate-record-merge</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#ask-before-starting">Ask before starting</a></li><li><a href="#matching-keys">Matching keys</a></li><li><a href="#confidence-tiers">Confidence tiers</a></li><li><a href="#watch-for-these-false-duplicates">Watch for these false duplicates</a></li><li><a href="#choosing-the-survivor">Choosing the survivor</a></li><li><a href="#the-merge-list">The merge list</a></li><li><a href="#doing-the-merge">Doing the merge</a></li><li><a href="#stop-new-duplicates">Stop new duplicates</a></li></ul></div>
+<div class="box"><h2>More CRM Skills</h2><ul><li><a href="../activity-logging-standards/">CRM Activity Logging and Sales Call Notes Standard</a></li><li><a href="../contact-consent-tracking/">CRM Consent, Opt-Out and Unsubscribe Tracking</a></li><li><a href="../contact-data-cleanup/">CRM Contact Data Cleanup: Emails, Phone Numbers, Names and Countries</a></li><li><a href="../crm-adoption-plan/">CRM Adoption and Rollout Plan for a Small Sales Team</a></li><li><a href="../crm-automation-rules/">CRM Workflow Automation Planning and Audit</a></li><li><a href="../crm-data-import/">CRM Data Import and Migration: CSV Mapping, Test Batch and Reconciliation</a></li><li><a href="../crm-field-design/">CRM Custom Field and Dropdown Design</a></li><li><a href="../crm-selection-checklist/">How to Choose a CRM for a Small Business: Needs, Trial and Cost Checklist</a></li><li><a href="../crm-user-access-setup/">CRM User Roles, Permissions and Offboarding Checklist</a></li><li><a href="../deal-hygiene-review/">Weekly Deal Hygiene Review: Find Stale Deals in Your Sales Pipeline</a></li><li><a href="../lead-assignment-rules/">Lead Assignment and Round Robin Routing Rules</a></li><li><a href="../lead-qualification-criteria/">Lead Qualification Criteria and Lead Status Definitions (MQL vs SQL)</a></li><li><a href="../lost-deal-analysis/">Closed-Lost Reasons and Lost Deal Analysis (Win-Loss Review)</a></li><li><a href="../pipeline-stage-design/">Sales Pipeline Stages: Design Deal Stages With Exit Criteria</a></li><li><a href="../sales-forecast-report/">Sales Forecast From CRM Pipeline: Weighted, Commit and Run Rate</a></li><li><a href="../weekly-sales-report/">Weekly Sales Report: Win Rate, Sales Cycle and Pipeline Velocity</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

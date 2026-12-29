@@ -1,0 +1,84 @@
+{
+  "name": "crm-skills",
+  "title": "CRM Skills",
+  "headline": "setting up and running a CRM in a small sales team: pipeline stages, clean contact data, lead routing, forecasts and sales reports",
+  "description": "CRM agent skills: sales pipeline, data cleanup, dedupe, forecasting",
+  "intro": "CRM Skills is a free, open-source collection of 17 agent skills for setting up and running a CRM in a small sales team: choosing a CRM, designing sales pipeline stages and fields, importing and cleaning contact data, merging duplicates, qualifying and routing leads, reviewing stale deals, and building win rate reports and sales forecasts. Each skill is a SKILL.md file that teaches an agent the order of work, the traps and the checks for one CRM task, and it asks before changing any record. They use the open Agent Skills format, so they work in Claude Code, Codex, Cursor and other agents.",
+  "audience": "For founders, sales leads and the one person on a small team who ends up owning the CRM, whatever product it is. You get skills that choose and set up a CRM, define stages and fields that mean something, import and clean data without breaking links, review stale deals every week, and produce win rates, forecasts and loss reviews with definitions that stay the same. The agent prepares plans, lists and files; it changes records, automations or users only after you approve.",
+  "accent": "#1d3f6e",
+  "category": "productivity",
+  "topics": [
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "skills",
+    "crm",
+    "sales-pipeline",
+    "sales-operations",
+    "revops",
+    "crm-data",
+    "data-cleaning",
+    "deduplication",
+    "sales-forecasting",
+    "sales-reporting",
+    "lead-management",
+    "lead-qualification",
+    "lead-routing",
+    "crm-migration",
+    "small-business",
+    "gdpr"
+  ],
+  "tryFirst": [
+    {
+      "problem": "Our pipeline stages make no sense and every deal sits in the middle.",
+      "skill": "pipeline-stage-design"
+    },
+    {
+      "problem": "Our contacts are a mess: bad phone numbers and five spellings of every country.",
+      "skill": "contact-data-cleanup"
+    },
+    {
+      "problem": "The same company is in our CRM three times.",
+      "skill": "duplicate-record-merge"
+    },
+    {
+      "problem": "Half our open deals have close dates that already passed.",
+      "skill": "deal-hygiene-review"
+    },
+    {
+      "problem": "How much will we actually close this quarter?",
+      "skill": "sales-forecast-report"
+    },
+    {
+      "problem": "My team won't use the CRM we pay for.",
+      "skill": "crm-adoption-plan"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How many stages should a sales pipeline have?",
+      "a": "Most small teams do well with four to seven open stages plus closed won and closed lost. Each stage should describe something the buyer has done, with an exit rule clear enough that two people would put a deal in the same stage."
+    },
+    {
+      "q": "How do you calculate win rate in sales?",
+      "a": "Divide deals won by deals won plus deals lost, counting only deals that closed in the period. Leave open deals out, and close silent deals as lost first, or the rate will mislead."
+    },
+    {
+      "q": "What is a weighted pipeline forecast?",
+      "a": "It is the sum of each open deal amount multiplied by the chance of winning at its stage. Take the chance from your own closed deals where possible, because the default stage percentages in a CRM are only placeholders."
+    },
+    {
+      "q": "How do I find and merge duplicate contacts in a CRM?",
+      "a": "Compare normalised keys such as lower-cased email, phone in international format and website domain, sort matches by confidence, and agree which record and field values survive. Back up first, review the list, and merge a few pairs before the rest, since many CRMs cannot undo a merge."
+    },
+    {
+      "q": "Do I need a CRM or is a spreadsheet enough?",
+      "a": "For one person with a small number of active conversations a spreadsheet can be enough. Once several people talk to the same customers, follow-ups get missed, or nobody can see the pipeline without asking around, a CRM usually pays for the effort."
+    },
+    {
+      "q": "What is the difference between an MQL and an SQL?",
+      "a": "An MQL (marketing qualified lead) usually fits your target customer and has shown some interest, while an SQL (sales qualified lead) has been checked by sales against agreed qualification rules. Neither term has a fixed definition, so write down what each means for your team."
+    }
+  ]
+}

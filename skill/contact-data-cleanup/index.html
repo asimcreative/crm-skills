@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM Contact Data Cleanup: Emails, Phone Numbers, Names and Countries: free agent skill | CRM Skills</title>
+<meta name="description" content="Cleans contact and company records in a CRM export or spreadsheet: trims and lower-cases emails, flags typos and role addresses, puts phone numbers in E.164...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/crm-skills/skill/contact-data-cleanup/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CRM Skills">
+<meta property="og:title" content="CRM Contact Data Cleanup: Emails, Phone Numbers, Names and Countries: free agent skill | CRM Skills">
+<meta property="og:description" content="Cleans contact and company records in a CRM export or spreadsheet: trims and lower-cases emails, flags typos and role addresses, puts phone numbers in E.164 international format, fixes name case,...">
+<meta property="og:url" content="https://asimcreative.github.io/crm-skills/skill/contact-data-cleanup/">
+<meta property="og:image" content="https://asimcreative.github.io/crm-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CRM Skills: 17 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/crm-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3f6e'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/crm-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"CRM Contact Data Cleanup: Emails, Phone Numbers, Names and Countries","name":"CRM Contact Data Cleanup: Emails, Phone Numbers, Names and Countries","description":"Cleans contact and company records in a CRM export or spreadsheet: trims and lower-cases emails, flags typos and role addresses, puts phone numbers in E.164 international format, fixes name case, standardises country names and links contacts to companies, keeping every original value so changes can be reviewed and undone. Use when someone says \"our CRM data is a mess\", \"clean up my contact list\", \"standardize phone numbers\", \"fix bad emails\", \"normalize country names\", or is preparing for a campaign, an import or a new CRM.","url":"https://asimcreative.github.io/crm-skills/skill/contact-data-cleanup/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"contact data cleanup, crm, sales-pipeline, sales-operations, revops, crm-data","isPartOf":{"@type":"CreativeWork","name":"CRM Skills","url":"https://asimcreative.github.io/crm-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/crm-skills/skill/contact-data-cleanup/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CRM Skills","item":"https://asimcreative.github.io/crm-skills/"},{"@type":"ListItem","position":2,"name":"CRM Contact Data Cleanup: Emails, Phone Numbers, Names and Countries","item":"https://asimcreative.github.io/crm-skills/skill/contact-data-cleanup/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">CRM Skills</a> / CRM Contact Data Cleanup: Emails, Phone Numbers, Names and Countries</nav>
+<h1>CRM Contact Data Cleanup: Emails, Phone Numbers, Names and Countries</h1>
+<p>Cleans contact and company records in a CRM export or spreadsheet: trims and lower-cases emails, flags typos and role addresses, puts phone numbers in E.164 international format, fixes name case, standardises country names and links contacts to companies, keeping every original value so changes can be reviewed and undone. Use when someone says &quot;our CRM data is a mess&quot;, &quot;clean up my contact list&quot;, &quot;standardize phone numbers&quot;, &quot;fix bad emails&quot;, &quot;normalize country names&quot;, or is preparing for a campaign, an import or a new CRM.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/crm-skills/blob/main/skills/contact-data-cleanup/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 17 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>Messy contact data costs a small team in quiet ways: emails that bounce, two people calling the same buyer, reports that split one country into five spellings. This skill cleans a contact export field by field, keeps the original values, and hands back a file the user reviews before anything is written to the CRM. Duplicates are a separate job; see the duplicate-record-merge skill.</p>
+<h2 id="before-touching-any-data">Before touching any data</h2>
+<ul><li>Get an export, not live access, for the first pass. Ask the user to export contacts and companies to CSV with the record ID column included. The ID is what lets clean values go back to the right record.</li><li>Ask which fields matter for their work. Cleaning thirty fields nobody uses is wasted effort.</li><li>Ask where contacts are based. Phone and address rules depend on the country.</li><li>Ask whether any field feeds an automation, an integration or a billing system. Changing those values can break things downstream.</li><li>Treat the file as personal data. Do not paste it into outside tools or services without the user's OK, and keep the work inside their own systems.</li></ul>
+<h2 id="order-of-work">Order of work</h2>
+<ol><li><strong>Profile the file.</strong> For each column, count blanks, distinct values and the most common values. This shows where the real mess is in a few minutes.</li><li><strong>Copy, then clean.</strong> Keep every original column. Write cleaned values into new columns (<code>email_clean</code>, <code>phone_clean</code>) so any change can be compared and undone.</li><li><strong>Clean the fields below</strong> in this order, because later steps depend on earlier ones.</li><li><strong>Mark, do not delete.</strong> Rows that look like junk get a <code>cleanup_flag</code> with a reason. The user decides what happens to them.</li><li><strong>Write a change summary</strong>: how many values changed per field, and a sample of before and after.</li></ol>
+<h2 id="field-rules">Field rules</h2>
+<p><strong>Email</strong></p>
+<ul><li>Trim spaces, lower-case the whole address. The part before the @ can be case sensitive in theory, but in practice mail providers treat it as case insensitive, and lower case makes matching reliable.</li><li>Flag, do not fix, addresses with obvious typos in the domain. Suggest the likely fix (for example a common provider name missing a letter) and let the user confirm.</li><li>Flag role addresses such as info@, sales@ and admin@. They are valid, but they are not a person, and some teams handle them differently for outreach.</li><li>Flag addresses that fail a basic format check. Do not send test emails to verify them.</li></ul>
+<p><strong>Phone</strong></p>
+<ul><li>Store one format: the international E.164 form, a plus sign, country code and national number with no spaces or punctuation, at most 15 digits in all (<code>+14155550123</code>). Drop the national trunk prefix: a UK number written <code>020 7946 0018</code> becomes <code>+442079460018</code>, not <code>+4402079460018</code>. Keep a display version if the team wants one.</li><li>Use the contact's country, not the user's, to add the country code. If the country is unknown, leave the number as it is and flag it. Guessing a country code makes a wrong number look right.</li><li>Drop extension text into its own field instead of deleting it.</li></ul>
+<p><strong>Names</strong></p>
+<ul><li>Trim and collapse double spaces. Fix all-capitals or all-lower names to normal case, but leave names that already have mixed case alone: Mc, Mac, de, van, O' and many non-English names have their own rules.</li><li>Do not split a full name into first and last unless the source makes it clear. Many naming systems do not follow &quot;first last&quot; order.</li><li>Move titles and suffixes (Dr, Jr) into their own field if the CRM has one.</li></ul>
+<p><strong>Company and job title</strong></p>
+<ul><li>Match contacts to company records by email domain first, then by name. Free mail domains do not identify a company.</li><li>Strip legal suffix noise (Ltd, LLC, Inc) only in a matching key, never in the stored company name.</li><li>For job titles, keep the original and add a short <code>seniority</code> or <code>function</code> value from a list the user approves. Do not invent a list of 40 options.</li></ul>
+<p><strong>Country and region</strong></p>
+<ul><li>Map every spelling to one standard. ISO 3166 country codes are a good choice because most tools accept them.</li><li>Keep a mapping table of the replacements you made, so the user can check odd ones.</li></ul>
+<h2 id="traps">Traps</h2>
+<ul><li><strong>Over-cleaning.</strong> Turning &quot;Acme Labs (UK)&quot; and &quot;Acme Labs (US)&quot; into one company can be wrong if they are separate customers.</li><li><strong>Silent loss.</strong> A value that fails a rule is flagged, never blanked.</li><li><strong>Spreadsheet damage.</strong> Opening a CSV in a spreadsheet program can strip the plus sign and leading zeros from phone numbers, turn long numbers into scientific notation, and change dates. Import columns as text, or work on the CSV with a script.</li><li><strong>Encoding.</strong> Save as UTF-8 so accented names survive the round trip.</li></ul>
+<h2 id="writing-changes-back">Writing changes back</h2>
+<p>Updating records in the CRM changes live data that other people and tools rely on. The agent prepares an import file with the record ID and only the changed fields, and explains what the import will overwrite. It runs nothing until the user says yes. Suggest a small test batch of 20 records first, a fresh full export as a backup right before the import, and a check of a few records afterwards.</p>
+<h2 id="keep-it-clean">Keep it clean</h2>
+<p>Finish with three short rules for the team: which fields are required on new contacts, the formats to use, and who owns a monthly look at the flag report. Cleaning once without entry rules means doing it all again in six months.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/crm-skills --skill contact-data-cleanup</code></pre><p>Or copy the <code>skills/contact-data-cleanup</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#before-touching-any-data">Before touching any data</a></li><li><a href="#order-of-work">Order of work</a></li><li><a href="#field-rules">Field rules</a></li><li><a href="#traps">Traps</a></li><li><a href="#writing-changes-back">Writing changes back</a></li><li><a href="#keep-it-clean">Keep it clean</a></li></ul></div>
+<div class="box"><h2>More CRM Skills</h2><ul><li><a href="../activity-logging-standards/">CRM Activity Logging and Sales Call Notes Standard</a></li><li><a href="../contact-consent-tracking/">CRM Consent, Opt-Out and Unsubscribe Tracking</a></li><li><a href="../crm-adoption-plan/">CRM Adoption and Rollout Plan for a Small Sales Team</a></li><li><a href="../crm-automation-rules/">CRM Workflow Automation Planning and Audit</a></li><li><a href="../crm-data-import/">CRM Data Import and Migration: CSV Mapping, Test Batch and Reconciliation</a></li><li><a href="../crm-field-design/">CRM Custom Field and Dropdown Design</a></li><li><a href="../crm-selection-checklist/">How to Choose a CRM for a Small Business: Needs, Trial and Cost Checklist</a></li><li><a href="../crm-user-access-setup/">CRM User Roles, Permissions and Offboarding Checklist</a></li><li><a href="../deal-hygiene-review/">Weekly Deal Hygiene Review: Find Stale Deals in Your Sales Pipeline</a></li><li><a href="../duplicate-record-merge/">Find and Merge Duplicate Contacts and Companies in a CRM</a></li><li><a href="../lead-assignment-rules/">Lead Assignment and Round Robin Routing Rules</a></li><li><a href="../lead-qualification-criteria/">Lead Qualification Criteria and Lead Status Definitions (MQL vs SQL)</a></li><li><a href="../lost-deal-analysis/">Closed-Lost Reasons and Lost Deal Analysis (Win-Loss Review)</a></li><li><a href="../pipeline-stage-design/">Sales Pipeline Stages: Design Deal Stages With Exit Criteria</a></li><li><a href="../sales-forecast-report/">Sales Forecast From CRM Pipeline: Weighted, Commit and Run Rate</a></li><li><a href="../weekly-sales-report/">Weekly Sales Report: Win Rate, Sales Cycle and Pipeline Velocity</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

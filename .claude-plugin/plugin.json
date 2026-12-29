@@ -1,0 +1,22 @@
+{
+  "name": "crm-skills",
+  "version": "1.0.0",
+  "description": "Setting up and running a CRM in a small sales team: pipeline stages, clean contact data, lead routing, forecasts and sales reports. 17 skills.",
+  "author": {
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev"
+  },
+  "homepage": "https://asimcreative.github.io/crm-skills/",
+  "repository": "https://github.com/asimcreative/crm-skills",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "skills",
+    "crm",
+    "sales-pipeline",
+    "sales-operations"
+  ]
+}

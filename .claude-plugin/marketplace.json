@@ -1,0 +1,16 @@
+{
+  "name": "crm-skills",
+  "description": "Setting up and running a CRM in a small sales team: pipeline stages, clean contact data, lead routing, forecasts and sales reports. 17 skills.",
+  "owner": {
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev"
+  },
+  "plugins": [
+    {
+      "name": "crm-skills",
+      "source": "./",
+      "description": "Setting up and running a CRM in a small sales team: pipeline stages, clean contact data, lead routing, forecasts and sales reports. 17 skills.",
+      "category": "productivity"
+    }
+  ]
+}

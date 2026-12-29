@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead Assignment and Round Robin Routing Rules: free agent skill | CRM Skills</title>
+<meta name="description" content="Sets clear rules for who owns each new lead, contact and account in a small sales team: ordered routing rules (existing owner first, then territory,...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/crm-skills/skill/lead-assignment-rules/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CRM Skills">
+<meta property="og:title" content="Lead Assignment and Round Robin Routing Rules: free agent skill | CRM Skills">
+<meta property="og:description" content="Sets clear rules for who owns each new lead, contact and account in a small sales team: ordered routing rules (existing owner first, then territory, specialist and round robin), weighted rotation,...">
+<meta property="og:url" content="https://asimcreative.github.io/crm-skills/skill/lead-assignment-rules/">
+<meta property="og:image" content="https://asimcreative.github.io/crm-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CRM Skills: 17 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/crm-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3f6e'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/crm-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Lead Assignment and Round Robin Routing Rules","name":"Lead Assignment and Round Robin Routing Rules","description":"Sets clear rules for who owns each new lead, contact and account in a small sales team: ordered routing rules (existing owner first, then territory, specialist and round robin), weighted rotation, out-of-office cover, a speed-to-lead target, reclaim of neglected leads and leaver handover. Use when someone asks \"how should we assign leads\", \"round robin lead routing\", \"lead routing rules\", \"who owns this account\", \"two reps fighting over a lead\", \"leads are not followed up fast enough\", or is setting up routing in a CRM.","url":"https://asimcreative.github.io/crm-skills/skill/lead-assignment-rules/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"lead assignment rules, crm, sales-pipeline, sales-operations, revops, crm-data","isPartOf":{"@type":"CreativeWork","name":"CRM Skills","url":"https://asimcreative.github.io/crm-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/crm-skills/skill/lead-assignment-rules/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CRM Skills","item":"https://asimcreative.github.io/crm-skills/"},{"@type":"ListItem","position":2,"name":"Lead Assignment and Round Robin Routing Rules","item":"https://asimcreative.github.io/crm-skills/skill/lead-assignment-rules/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">CRM Skills</a> / Lead Assignment and Round Robin Routing Rules</nav>
+<h1>Lead Assignment and Round Robin Routing Rules</h1>
+<p>Sets clear rules for who owns each new lead, contact and account in a small sales team: ordered routing rules (existing owner first, then territory, specialist and round robin), weighted rotation, out-of-office cover, a speed-to-lead target, reclaim of neglected leads and leaver handover. Use when someone asks &quot;how should we assign leads&quot;, &quot;round robin lead routing&quot;, &quot;lead routing rules&quot;, &quot;who owns this account&quot;, &quot;two reps fighting over a lead&quot;, &quot;leads are not followed up fast enough&quot;, or is setting up routing in a CRM.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/crm-skills/blob/main/skills/lead-assignment-rules/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 17 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>In a small team, unclear ownership causes two opposite failures: two people contact the same buyer, or nobody does because each thinks the other will. Clear rules fix both, and they matter more for morale than for software. This skill writes the ownership rules in plain words first, then turns them into CRM routing the team can check.</p>
+<h2 id="find-out">Find out</h2>
+<ul><li>How many people take leads, and whether they differ in skills, languages, regions or deal size they handle.</li><li>Where leads come from: web forms, chat, phone, events, referrals, outbound research.</li><li>How many new leads arrive in a typical week, and how fast they are contacted now. Ask the user to measure it from the CRM if they can.</li><li>Whether existing customers come in through the same forms. A current customer asking about an upgrade should reach their account owner, not a new rep.</li><li>Any past disputes about ownership. These point at the rule that is missing.</li></ul>
+<h2 id="rules-in-priority-order">Rules in priority order</h2>
+<p>Assignment works best as an ordered list where the first matching rule wins. A common, sensible order:</p>
+<ol><li><strong>Existing relationship.</strong> If the email domain or company matches an account that already has an owner, assign to that owner.</li><li><strong>Open deal.</strong> If the company has an open deal, assign to the deal owner and notify them.</li><li><strong>Named account or territory.</strong> If the company is on a named account list, or in a region or segment someone owns, assign there.</li><li><strong>Specialist need.</strong> Language, product line or deal size above a set threshold.</li><li><strong>Everything else.</strong> Round robin among available reps.</li></ol>
+<p>Write each rule as a sentence before building it: &quot;A new lead whose email domain matches an existing customer goes to that customer's account owner.&quot; Rules that cannot be written plainly will not be understood when they misfire.</p>
+<h2 id="round-robin-details">Round robin details</h2>
+<ul><li>Rotate among people who are available. Mark people out of office in a shared place the routing reads, or the queue sends leads to an empty desk.</li><li>Decide whether rotation is by count or weighted (a part-time rep gets fewer). Write the weights down.</li><li>Decide what happens when a lead turns out to be junk. Most teams do not give the rep a replacement, but it should be agreed, not argued.</li><li>Free mail addresses cannot be matched to a company by domain. They go through the remaining rules.</li></ul>
+<h2 id="response-time-and-reclaim">Response time and reclaim</h2>
+<p>Speed of first response matters to inbound leads. Measure the current time to first contact from the CRM before setting a target, because a guess is usually kinder than the data. Agree a target for first contact in working hours, set by the team for its market, and measure it monthly from the CRM.</p>
+<p>Pair it with a reclaim rule: if a lead has no logged contact attempt within the agreed time, it goes back to the queue or to a manager. Without reclaim, routing only moves the neglect to someone else.</p>
+<h2 id="ownership-changes">Ownership changes</h2>
+<p>Write rules for:</p>
+<ul><li>A rep leaving: who reviews their open deals and accounts, and by when.</li><li>Accounts that go quiet: after how long an account with no activity and no open deal becomes free to work.</li><li>Splitting credit, if the team pays commission. Settle it in writing before a dispute, not during one. Commission rules are a pay matter; the user should confirm them with whoever runs payroll and any employment rules that apply.</li></ul>
+<h2 id="build-and-test">Build and test</h2>
+<p>Most CRMs offer assignment rules, workflows or an integration for routing. Keep the build matching the written rules one to one. Before switching on:</p>
+<ul><li>Run ten past leads through the rules on paper and check each landed with the right person.</li><li>Test each rule with a dummy lead the user creates, then delete the test records.</li><li>Add a fallback owner for leads no rule catches, and a daily check for unassigned leads.</li></ul>
+<p>Turning on routing changes who owns live records and sends notifications to people. The agent drafts the rules and the test cases, and makes no change to routing, owners or workflows until the user approves. When reassigning existing records in bulk, it shares the list first.</p>
+<h2 id="output">Output</h2>
+<p>A one-page ownership policy: the ordered rules, round robin details, response target, reclaim rule, and leaver process, with the date it starts.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/crm-skills --skill lead-assignment-rules</code></pre><p>Or copy the <code>skills/lead-assignment-rules</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#find-out">Find out</a></li><li><a href="#rules-in-priority-order">Rules in priority order</a></li><li><a href="#round-robin-details">Round robin details</a></li><li><a href="#response-time-and-reclaim">Response time and reclaim</a></li><li><a href="#ownership-changes">Ownership changes</a></li><li><a href="#build-and-test">Build and test</a></li><li><a href="#output">Output</a></li></ul></div>
+<div class="box"><h2>More CRM Skills</h2><ul><li><a href="../activity-logging-standards/">CRM Activity Logging and Sales Call Notes Standard</a></li><li><a href="../contact-consent-tracking/">CRM Consent, Opt-Out and Unsubscribe Tracking</a></li><li><a href="../contact-data-cleanup/">CRM Contact Data Cleanup: Emails, Phone Numbers, Names and Countries</a></li><li><a href="../crm-adoption-plan/">CRM Adoption and Rollout Plan for a Small Sales Team</a></li><li><a href="../crm-automation-rules/">CRM Workflow Automation Planning and Audit</a></li><li><a href="../crm-data-import/">CRM Data Import and Migration: CSV Mapping, Test Batch and Reconciliation</a></li><li><a href="../crm-field-design/">CRM Custom Field and Dropdown Design</a></li><li><a href="../crm-selection-checklist/">How to Choose a CRM for a Small Business: Needs, Trial and Cost Checklist</a></li><li><a href="../crm-user-access-setup/">CRM User Roles, Permissions and Offboarding Checklist</a></li><li><a href="../deal-hygiene-review/">Weekly Deal Hygiene Review: Find Stale Deals in Your Sales Pipeline</a></li><li><a href="../duplicate-record-merge/">Find and Merge Duplicate Contacts and Companies in a CRM</a></li><li><a href="../lead-qualification-criteria/">Lead Qualification Criteria and Lead Status Definitions (MQL vs SQL)</a></li><li><a href="../lost-deal-analysis/">Closed-Lost Reasons and Lost Deal Analysis (Win-Loss Review)</a></li><li><a href="../pipeline-stage-design/">Sales Pipeline Stages: Design Deal Stages With Exit Criteria</a></li><li><a href="../sales-forecast-report/">Sales Forecast From CRM Pipeline: Weighted, Commit and Run Rate</a></li><li><a href="../weekly-sales-report/">Weekly Sales Report: Win Rate, Sales Cycle and Pipeline Velocity</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

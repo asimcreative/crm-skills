@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM Data Import and Migration: CSV Mapping, Test Batch and Reconciliation: free agent skill | CRM Skills</title>
+<meta name="description" content="Plans and checks a spreadsheet or CSV import into a CRM, or a migration from one CRM to another: field mapping sheet, import order (companies, contacts,...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/crm-skills/skill/crm-data-import/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CRM Skills">
+<meta property="og:title" content="CRM Data Import and Migration: CSV Mapping, Test Batch and Reconciliation: free agent skill | CRM Skills">
+<meta property="og:description" content="Plans and checks a spreadsheet or CSV import into a CRM, or a migration from one CRM to another: field mapping sheet, import order (companies, contacts, deals, activities), external IDs to keep...">
+<meta property="og:url" content="https://asimcreative.github.io/crm-skills/skill/crm-data-import/">
+<meta property="og:image" content="https://asimcreative.github.io/crm-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CRM Skills: 17 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/crm-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3f6e'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/crm-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"CRM Data Import and Migration: CSV Mapping, Test Batch and Reconciliation","name":"CRM Data Import and Migration: CSV Mapping, Test Batch and Reconciliation","description":"Plans and checks a spreadsheet or CSV import into a CRM, or a migration from one CRM to another: field mapping sheet, import order (companies, contacts, deals, activities), external IDs to keep links, date and dropdown traps, a test batch, and a count reconciliation afterwards. Use when someone asks \"how do I import contacts into my CRM\", \"migrate from spreadsheets to a CRM\", \"move data to a new CRM\", \"import deals with companies\", \"my CRM import created duplicates\", or has a CSV to load.","url":"https://asimcreative.github.io/crm-skills/skill/crm-data-import/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"crm data import, crm, sales-pipeline, sales-operations, revops, crm-data","isPartOf":{"@type":"CreativeWork","name":"CRM Skills","url":"https://asimcreative.github.io/crm-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/crm-skills/skill/crm-data-import/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CRM Skills","item":"https://asimcreative.github.io/crm-skills/"},{"@type":"ListItem","position":2,"name":"CRM Data Import and Migration: CSV Mapping, Test Batch and Reconciliation","item":"https://asimcreative.github.io/crm-skills/skill/crm-data-import/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">CRM Skills</a> / CRM Data Import and Migration: CSV Mapping, Test Batch and Reconciliation</nav>
+<h1>CRM Data Import and Migration: CSV Mapping, Test Batch and Reconciliation</h1>
+<p>Plans and checks a spreadsheet or CSV import into a CRM, or a migration from one CRM to another: field mapping sheet, import order (companies, contacts, deals, activities), external IDs to keep links, date and dropdown traps, a test batch, and a count reconciliation afterwards. Use when someone asks &quot;how do I import contacts into my CRM&quot;, &quot;migrate from spreadsheets to a CRM&quot;, &quot;move data to a new CRM&quot;, &quot;import deals with companies&quot;, &quot;my CRM import created duplicates&quot;, or has a CSV to load.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/crm-skills/blob/main/skills/crm-data-import/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 17 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>An import is the fastest way to fill a CRM with good data, and the fastest way to fill it with duplicates and broken links. Most damage comes from importing in the wrong order, mapping a column to the wrong field, or loading everything at once with no way back. This skill plans the import, prepares clean files, tests a small batch and checks the result before the user runs the full load.</p>
+<h2 id="questions-to-settle">Questions to settle</h2>
+<ul><li>What is coming in: contacts, companies, deals, activities, notes, files? From where: spreadsheets, another CRM, an email tool, a form?</li><li>How many rows of each.</li><li>Is the target CRM empty, or does it already hold records the import must match against?</li><li>Which field identifies a record for matching: email for contacts, website domain for companies, an external ID for deals. Ask what the target CRM uses to detect existing records on import; this differs between products.</li><li>What the import tool can do: create only, update only, or both; link records in one file or need separate files; undo an import or not. Ask the user to check their CRM's import help page.</li><li>Whether contacts have consent or unsubscribe status that must come across. Losing an opt-out in a migration can cause real harm.</li></ul>
+<h2 id="import-order">Import order</h2>
+<p>Load parents before children, so links have something to point at:</p>
+<ol><li>Users and owners (set up in the CRM, not imported).</li><li>Companies.</li><li>Contacts, linked to companies.</li><li>Deals, linked to companies and contacts.</li><li>Activities and notes, linked to whatever they belong to.</li></ol>
+<p>Give every source record a stable external ID column (for example the old system's ID, or a row ID you add) and import it into a custom field. It is the key for linking later files and for fixing mistakes after the load.</p>
+<h2 id="preparing-the-files">Preparing the files</h2>
+<ul><li>Clean first. Run the contact-data-cleanup and duplicate-record-merge skills on the source so you do not import the mess.</li><li>One header row, one record per row, no merged cells, no totals or blank rows in the middle.</li><li>Dates in one unambiguous format, such as <code>2026-03-14</code>. A date like 03/04 means March 4 in some countries and April 3 in others; find out which the source used before converting.</li><li>Dropdown values must match the target options exactly. Build a mapping table for each dropdown field and check for values with no match.</li><li>Owners must match users in the target CRM, usually by email.</li><li>Save as UTF-8 CSV. Keep phone numbers and IDs as text so leading zeros and plus signs survive.</li></ul>
+<h2 id="the-mapping-sheet">The mapping sheet</h2>
+<p>Write it before touching the import tool:</p>
+<pre><code class="language-text">source_file, source_column, target_object, target_field, transform, required, notes
+companies.csv, Website, Company, Domain, strip protocol and www, yes, match key
+contacts.csv, E-mail, Contact, Email, trim and lower-case, yes, match key
+contacts.csv, Status, Contact, Lifecycle stage, map via status table, no, see mapping tab
+deals.csv, Value, Deal, Amount, strip currency sign and thousands separators, no, all values in USD</code></pre>
+<p>Keep commas out of the cell text in this sheet (or quote the cells), or it will not open as the columns you wrote. Columns with no target field get a decision: map, put in a note, or leave behind. Write the decision down.</p>
+<h2 id="test-batch">Test batch</h2>
+<p>Import 20 to 50 records of each object first. Then open several of them and check: fields landed in the right place, links to companies and contacts work, owners are right, dates are the right day and month, nothing was overwritten that should not be, and no automation fired that should not have (welcome emails, task creation, notifications to reps). Turn off or pause workflows that trigger on record creation before the full load, if the user agrees, and turn them back on after.</p>
+<h2 id="after-the-full-load">After the full load</h2>
+<p>Reconcile counts: rows in each file, records created, records updated, rows rejected. Every rejected row needs a reason and a plan. Spot check ten random records against the source. Run a duplicate check on the match keys. Keep the source files, the mapping sheet and the import result files together as the record of what happened.</p>
+<h2 id="approval">Approval</h2>
+<p>Importing writes to a shared system and can send messages through automations. The agent prepares files, mappings and checks. It runs no import, update or workflow change until the user has seen the test batch result and given a clear go-ahead, and it suggests a full export of the target CRM before the main load.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/crm-skills --skill crm-data-import</code></pre><p>Or copy the <code>skills/crm-data-import</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#questions-to-settle">Questions to settle</a></li><li><a href="#import-order">Import order</a></li><li><a href="#preparing-the-files">Preparing the files</a></li><li><a href="#the-mapping-sheet">The mapping sheet</a></li><li><a href="#test-batch">Test batch</a></li><li><a href="#after-the-full-load">After the full load</a></li><li><a href="#approval">Approval</a></li></ul></div>
+<div class="box"><h2>More CRM Skills</h2><ul><li><a href="../activity-logging-standards/">CRM Activity Logging and Sales Call Notes Standard</a></li><li><a href="../contact-consent-tracking/">CRM Consent, Opt-Out and Unsubscribe Tracking</a></li><li><a href="../contact-data-cleanup/">CRM Contact Data Cleanup: Emails, Phone Numbers, Names and Countries</a></li><li><a href="../crm-adoption-plan/">CRM Adoption and Rollout Plan for a Small Sales Team</a></li><li><a href="../crm-automation-rules/">CRM Workflow Automation Planning and Audit</a></li><li><a href="../crm-field-design/">CRM Custom Field and Dropdown Design</a></li><li><a href="../crm-selection-checklist/">How to Choose a CRM for a Small Business: Needs, Trial and Cost Checklist</a></li><li><a href="../crm-user-access-setup/">CRM User Roles, Permissions and Offboarding Checklist</a></li><li><a href="../deal-hygiene-review/">Weekly Deal Hygiene Review: Find Stale Deals in Your Sales Pipeline</a></li><li><a href="../duplicate-record-merge/">Find and Merge Duplicate Contacts and Companies in a CRM</a></li><li><a href="../lead-assignment-rules/">Lead Assignment and Round Robin Routing Rules</a></li><li><a href="../lead-qualification-criteria/">Lead Qualification Criteria and Lead Status Definitions (MQL vs SQL)</a></li><li><a href="../lost-deal-analysis/">Closed-Lost Reasons and Lost Deal Analysis (Win-Loss Review)</a></li><li><a href="../pipeline-stage-design/">Sales Pipeline Stages: Design Deal Stages With Exit Criteria</a></li><li><a href="../sales-forecast-report/">Sales Forecast From CRM Pipeline: Weighted, Commit and Run Rate</a></li><li><a href="../weekly-sales-report/">Weekly Sales Report: Win Rate, Sales Cycle and Pipeline Velocity</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

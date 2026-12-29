@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Forecast From CRM Pipeline: Weighted, Commit and Run Rate: free agent skill | CRM Skills</title>
+<meta name="description" content="Builds a monthly or quarterly sales forecast from CRM deals three ways (weighted pipeline with stage win rates from the team's own history, rep commit and...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/crm-skills/skill/sales-forecast-report/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CRM Skills">
+<meta property="og:title" content="Sales Forecast From CRM Pipeline: Weighted, Commit and Run Rate: free agent skill | CRM Skills">
+<meta property="og:description" content="Builds a monthly or quarterly sales forecast from CRM deals three ways (weighted pipeline with stage win rates from the team's own history, rep commit and best case categories, and a run rate check),...">
+<meta property="og:url" content="https://asimcreative.github.io/crm-skills/skill/sales-forecast-report/">
+<meta property="og:image" content="https://asimcreative.github.io/crm-skills/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CRM Skills: 17 free agent skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asimcreative.github.io/crm-skills/social.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3f6e'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/crm-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Sales Forecast From CRM Pipeline: Weighted, Commit and Run Rate","name":"Sales Forecast From CRM Pipeline: Weighted, Commit and Run Rate","description":"Builds a monthly or quarterly sales forecast from CRM deals three ways (weighted pipeline with stage win rates from the team's own history, rep commit and best case categories, and a run rate check), shows a low, likely and high range, and tracks forecast accuracy against what closed. Use when someone asks \"how do I forecast sales from my pipeline\", \"weighted pipeline formula\", \"what will we close this quarter\", \"set stage probabilities\", \"commit vs best case\", or needs a forecast for a founder, board or bank.","url":"https://asimcreative.github.io/crm-skills/skill/sales-forecast-report/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"sales forecast report, crm, sales-pipeline, sales-operations, revops, crm-data","isPartOf":{"@type":"CreativeWork","name":"CRM Skills","url":"https://asimcreative.github.io/crm-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/crm-skills/skill/sales-forecast-report/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CRM Skills","item":"https://asimcreative.github.io/crm-skills/"},{"@type":"ListItem","position":2,"name":"Sales Forecast From CRM Pipeline: Weighted, Commit and Run Rate","item":"https://asimcreative.github.io/crm-skills/skill/sales-forecast-report/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">CRM Skills</a> / Sales Forecast From CRM Pipeline: Weighted, Commit and Run Rate</nav>
+<h1>Sales Forecast From CRM Pipeline: Weighted, Commit and Run Rate</h1>
+<p>Builds a monthly or quarterly sales forecast from CRM deals three ways (weighted pipeline with stage win rates from the team's own history, rep commit and best case categories, and a run rate check), shows a low, likely and high range, and tracks forecast accuracy against what closed. Use when someone asks &quot;how do I forecast sales from my pipeline&quot;, &quot;weighted pipeline formula&quot;, &quot;what will we close this quarter&quot;, &quot;set stage probabilities&quot;, &quot;commit vs best case&quot;, or needs a forecast for a founder, board or bank.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/crm-skills/blob/main/skills/sales-forecast-report/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 17 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>A forecast is a statement about the future that someone will check later. For a small team, the honest version is a range with its reasons, not one confident number. This skill builds the forecast three ways, compares them, and shows how far past forecasts were from reality. It only works on a pipeline that has been cleaned first, so run the deal-hygiene-review skill before this one.</p>
+<h2 id="inputs">Inputs</h2>
+<ul><li>Open deals with amount, stage, close date, owner, created date and, if used, a forecast category (for example commit, best case, pipeline).</li><li>Closed deals, won and lost, for at least the last two or three periods, with the stage they reached and the date they closed.</li><li>The forecast period (this month, this quarter) and the currency.</li><li>What the forecast is for. A board update, a hiring decision and a cash plan need different levels of caution.</li><li>Recurring revenue: ask whether amounts are one-off, annual or monthly contract values, and forecast them in the unit the reader expects.</li></ul>
+<h2 id="method-1-weighted-pipeline">Method 1: weighted pipeline</h2>
+<pre><code class="language-text">weighted value = sum over open deals closing in the period of (amount x stage win rate)</code></pre>
+<p>The stage win rate must come from the team's own history where possible:</p>
+<pre><code class="language-text">stage win rate = deals that reached this stage and were won / deals that reached this stage and have closed (won + lost)</code></pre>
+<p>Count only closed deals, or open deals will drag the rate down. If fewer than about 20 closed deals passed through a stage, say the rate is unreliable and show it as a range. For scale: 3 wins out of 10 closed deals is 30%, but a standard 95% interval for that sample (Wilson) runs from about 11% to 60%. Default percentages built into a CRM are placeholders, not facts about this team.</p>
+<p>This needs stage history: the date each deal entered each stage. If the CRM only stores the current stage, a deal lost in Negotiation still passed through Proposal, so count it there too by assuming deals moved through stages in order, and say that assumption was made.</p>
+<h2 id="method-2-rep-commit">Method 2: rep commit</h2>
+<p>Ask each owner to put each deal in one category, with a clear meaning agreed in advance:</p>
+<ul><li><strong>Commit:</strong> the owner would be surprised if it did not close this period. There is a known signer, an agreed price and a paperwork date.</li><li><strong>Best case:</strong> could close this period if things go well.</li><li><strong>Pipeline:</strong> real, but not this period.</li></ul>
+<p>Forecast low = closed so far + commit. High = low + best case. Track over time how much of each category actually closed, because some people are cautious and some are hopeful.</p>
+<h2 id="method-3-run-rate-check">Method 3: run rate check</h2>
+<p>For teams with steady volume, compare with recent history: average won value per period over the last few periods, adjusted for known changes (a new rep, a price change, a seasonal dip the user can point to). This catches a weighted pipeline that is out of line with what the team has ever closed.</p>
+<p>If the user has a target, add pipeline coverage: open pipeline value closing in the period divided by the target still to be closed. There is no universal right ratio. Work out the team's own from past periods (the coverage at the start of a period compared with what it then closed), and use that instead of a rule of thumb from elsewhere.</p>
+<h2 id="putting-the-range-together">Putting the range together</h2>
+<div class="table"><table><thead><tr><th>Line</th><th>Value</th></tr></thead><tbody><tr><td>Already closed won this period</td><td>from CRM</td></tr><tr><td>Low (closed + commit)</td><td>method 2</td></tr><tr><td>Likely (closed + weighted value of deals closing in period)</td><td>method 1</td></tr><tr><td>High (closed + commit + best case)</td><td>method 2</td></tr><tr><td>Run rate cross-check</td><td>method 3</td></tr></tbody></table></div>
+<p>Then write three to five sentences: the likely number, why the range is as wide as it is, the two or three biggest deals that decide where in the range the period ends, and any risk such as one deal making up half the forecast.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>Hypothetical numbers only. Closed won so far: 20,000. Open deals closing this quarter: 30,000 in Proposal sent with a historical win rate of 30%, and 40,000 in Negotiation at 60%. Weighted value = 9,000 + 24,000 = 33,000. Likely = 53,000. Owners commit 25,000 and call 30,000 best case. Low = 45,000, high = 75,000. Now suppose one 35,000 deal makes up most of the Negotiation value. Weighting books it at 21,000 (35,000 x 60%), but in reality it lands at 0 or 35,000. Without it, likely is 20,000 + 9,000 + 3,000 (the other 5,000 in Negotiation at 60%) = 32,000; with it, 67,000. Say that plainly: &quot;about 32,000, or about 67,000 if the big deal signs&quot;. That sentence is more useful to the reader than 53,000.</p>
+<h2 id="check-the-forecast-against-reality">Check the forecast against reality</h2>
+<p>At the end of each period, record the forecast made at the start, the middle and the end, next to what closed. Show the gap in money and in percent. After a few periods the team learns which method is closest for them and which owners need their commits challenged. A forecast that is never checked never gets better.</p>
+<h2 id="traps">Traps</h2>
+<ul><li><strong>Close dates as wishes.</strong> Deals with a close date on the last day of the period are often placeholders. Count how many there are.</li><li><strong>Double counting.</strong> Renewals and upsells on the same account, or a deal split into two records.</li><li><strong>Sandbagging and padding.</strong> Do not judge people from one period; look at the pattern.</li><li><strong>Mixing currencies or contract units.</strong> Convert to one currency at a stated rate and date, and never add monthly and annual values.</li><li><strong>Weighting a few large deals.</strong> Weighted pipeline is an average. It works across many similar deals and misleads when two or three deals carry most of the value; list those deals by name and show the result with and without each.</li><li><strong>Precision.</strong> Round the forecast. Showing 53,412 suggests an accuracy the method does not have.</li></ul>
+<p>The agent builds the report from exported data and shares it with the user. It does not change deal stages, categories or close dates to make the numbers neater, and it does not send the forecast to anyone without the user's OK.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/crm-skills --skill sales-forecast-report</code></pre><p>Or copy the <code>skills/sales-forecast-report</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#inputs">Inputs</a></li><li><a href="#method-1-weighted-pipeline">Method 1: weighted pipeline</a></li><li><a href="#method-2-rep-commit">Method 2: rep commit</a></li><li><a href="#method-3-run-rate-check">Method 3: run rate check</a></li><li><a href="#putting-the-range-together">Putting the range together</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#check-the-forecast-against-reality">Check the forecast against reality</a></li><li><a href="#traps">Traps</a></li></ul></div>
+<div class="box"><h2>More CRM Skills</h2><ul><li><a href="../activity-logging-standards/">CRM Activity Logging and Sales Call Notes Standard</a></li><li><a href="../contact-consent-tracking/">CRM Consent, Opt-Out and Unsubscribe Tracking</a></li><li><a href="../contact-data-cleanup/">CRM Contact Data Cleanup: Emails, Phone Numbers, Names and Countries</a></li><li><a href="../crm-adoption-plan/">CRM Adoption and Rollout Plan for a Small Sales Team</a></li><li><a href="../crm-automation-rules/">CRM Workflow Automation Planning and Audit</a></li><li><a href="../crm-data-import/">CRM Data Import and Migration: CSV Mapping, Test Batch and Reconciliation</a></li><li><a href="../crm-field-design/">CRM Custom Field and Dropdown Design</a></li><li><a href="../crm-selection-checklist/">How to Choose a CRM for a Small Business: Needs, Trial and Cost Checklist</a></li><li><a href="../crm-user-access-setup/">CRM User Roles, Permissions and Offboarding Checklist</a></li><li><a href="../deal-hygiene-review/">Weekly Deal Hygiene Review: Find Stale Deals in Your Sales Pipeline</a></li><li><a href="../duplicate-record-merge/">Find and Merge Duplicate Contacts and Companies in a CRM</a></li><li><a href="../lead-assignment-rules/">Lead Assignment and Round Robin Routing Rules</a></li><li><a href="../lead-qualification-criteria/">Lead Qualification Criteria and Lead Status Definitions (MQL vs SQL)</a></li><li><a href="../lost-deal-analysis/">Closed-Lost Reasons and Lost Deal Analysis (Win-Loss Review)</a></li><li><a href="../pipeline-stage-design/">Sales Pipeline Stages: Design Deal Stages With Exit Criteria</a></li><li><a href="../weekly-sales-report/">Weekly Sales Report: Win Rate, Sales Cycle and Pipeline Velocity</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://asimcreative.github.io/skills/">every agent skill in one list</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>
